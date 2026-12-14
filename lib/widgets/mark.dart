@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../app_icon.dart';
 import '../theme.dart';
 
 /// Noctorium's mark: the same picture as the launcher icon, the desktop's window and the installers.
@@ -30,13 +31,16 @@ class Mark extends StatelessWidget {
       ),
       child: ClipRRect(
         borderRadius: radius,
-        child: Image.asset(
-          'assets/noctorium.png',
+        child: ValueListenableBuilder(
+          valueListenable: markClassic,
+          builder: (context, classic, _) => Image.asset(
+          classic ? 'assets/noctorium-classic.png' : 'assets/noctorium.png',
           fit: BoxFit.cover,
           filterQuality: FilterQuality.medium,
           semanticLabel: 'Noctorium',
           // Never a broken-image box where the mark should be: the black it sits on is the next best thing.
           errorBuilder: (context, error, stack) => const SizedBox.expand(),
+          ),
         ),
       ),
     );

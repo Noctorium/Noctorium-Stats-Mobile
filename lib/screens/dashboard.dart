@@ -1,6 +1,7 @@
 /// The listener's statistics for one range at a time.
 library;
 
+import '../app_icon.dart';
 import 'package:flutter/material.dart';
 
 import '../app.dart';
@@ -19,7 +20,7 @@ import '../widgets/range_picker.dart';
 /// enough to recognise.
 const StatsRange defaultRange = StatsRange.month;
 
-enum _Menu { refresh, website, about, signOut }
+enum _Menu { refresh, website, appIcon, about, signOut }
 
 class Dashboard extends StatefulWidget {
   const Dashboard({
@@ -115,6 +116,23 @@ class _DashboardState extends State<Dashboard> {
         await _load();
       case _Menu.website:
         await _open(widget.deps.service.website);
+      case _Menu.appIcon:
+        await showModalBottomSheet<void>(
+          context: context,
+          showDragHandle: true,
+          builder: (context) => const Padding(
+            padding: EdgeInsets.fromLTRB(24, 0, 24, 32),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('App icon', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+                SizedBox(height: 12),
+                AppIconPicker(),
+              ],
+            ),
+          ),
+        );
       case _Menu.about:
         _about();
       case _Menu.signOut:
@@ -213,6 +231,7 @@ class _DashboardState extends State<Dashboard> {
           itemBuilder: (context) => [
             const PopupMenuItem(value: _Menu.refresh, child: _MenuRow(Icons.refresh_rounded, 'Refresh')),
             const PopupMenuItem(value: _Menu.website, child: _MenuRow(Icons.open_in_new_rounded, 'Open the website')),
+            const PopupMenuItem(value: _Menu.appIcon, child: _MenuRow(Icons.palette_outlined, 'App icon')),
             const PopupMenuItem(value: _Menu.about, child: _MenuRow(Icons.info_outline_rounded, 'About Noctorium Stats')),
             const PopupMenuDivider(),
             const PopupMenuItem(value: _Menu.signOut, child: _MenuRow(Icons.logout_rounded, 'Sign out')),

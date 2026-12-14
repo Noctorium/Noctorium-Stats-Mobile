@@ -11,6 +11,7 @@ import 'package:http/http.dart' as http;
 import 'package:url_launcher/url_launcher.dart';
 
 import 'app.dart';
+import 'app_icon.dart';
 import 'service.dart';
 import 'store.dart';
 import 'update.dart';
@@ -20,6 +21,7 @@ const String version = appBuildName ?? '0.0.0';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  loadAppIcon();
   // Drawn under the status bar and the navigation bar, as Android 15 insists on and earlier versions
   // allow; every screen pads itself by the insets.
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
